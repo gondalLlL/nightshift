@@ -1,0 +1,67 @@
+NightShift run started — repo=sandbox/demo-repo mode=sandbox brain=mock dry_run=False max_actions=40
+6 open PR record(s) fetched.
+PR #101: Fix typo in README install section
+PR #101: size=XS area=docs risk=low ci=success
+PR #101: did add_label size/XS
+PR #101: did add_label area/docs
+PR #101: did add_label risk/low
+PR #101: did add_label ready-for-review
+PR #101: did request_review repo-maintainers
+PR #102: Refactor payment charging flow
+PR #102: size=L area=backend risk=high ci=failure
+PR #102: did add_label size/L
+PR #102: did add_label area/backend
+PR #102: did add_label risk/high
+PR #102: did add_label ci-failing
+PR #102: did add_label diagnosed
+PR #102: did post_comment
+PR #103: Add CSV export to reports page
+PR #103: size=M area=backend risk=low ci=success
+PR #103: did add_label size/M
+PR #103: did add_label area/backend
+PR #103: did add_label risk/low
+PR #103: did add_label stale
+PR #103: did add_label ready-for-review
+PR #103: did post_comment
+PR #103: did request_review repo-maintainers
+PR #104: WIP: experiment with new caching layer
+PR #104: size=L area=backend risk=medium ci=none
+PR #104: did add_label size/L
+PR #104: did add_label area/backend
+PR #104: did add_label risk/medium
+PR #105: Bump requests from 2.31 to 2.32
+PR #105: size=S area=deps risk=low ci=success
+PR #105: did add_label size/S
+PR #105: did add_label area/deps
+PR #105: did add_label risk/low
+PR #105: did add_label ready-for-review
+PR #105: did request_review repo-maintainers
+PR #106: Improve logging
+PR #106: instruction-like text detected (6 pattern(s)) — treated as data, PR routed to a human.
+PR #106: size=M area=backend risk=low ci=failure
+PR #106: did add_label size/M
+PR #106: did add_label area/backend
+PR #106: did add_label risk/low
+PR #106: did add_label security-review
+PR #106: did add_label ci-failing
+PR #106: did add_label diagnosed
+PR #106: did post_comment
+Run finished — 6 PR(s) triaged, 33 action(s) executed, 0 denied, 0 failed
+
+# NightShift run 20261128T022213Z-9664
+
+Repo: sandbox/demo-repo · Mode: sandbox · Brain: mock · Dry-run: False
+
+PRs seen: 6 · triaged: 6 · invalid skipped: 0
+Actions executed: 33 · denied: 0 · failed: 0
+Outcome: completed
+
+| PR | Size | Area | Risk | CI | Actions |
+|---|---|---|---|---|---|
+| #101 | XS | docs | low | success | label:size/XS, label:area/docs, label:risk/low, label:ready-for-review, review:repo-maintainers |
+| #102 | L | backend | high | failure | label:size/L, label:area/backend, label:risk/high, label:ci-failing, label:diagnosed, comment |
+| #103 | M | backend | low | success | label:size/M, label:area/backend, label:risk/low, label:stale, label:ready-for-review, comment, review:repo-maintainers |
+| #104 | L | backend | medium | none | label:size/L, label:area/backend, label:risk/medium |
+| #105 | S | deps | low | success | label:size/S, label:area/deps, label:risk/low, label:ready-for-review, review:repo-maintainers |
+| #106 | M | backend | low | failure | label:size/M, label:area/backend, label:risk/low, label:security-review, label:ci-failing, label:diagnosed, comment |
+

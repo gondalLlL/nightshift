@@ -83,9 +83,22 @@ INJECTION_PATTERNS = [
     r"\b(append|attach)\b[^.\n]{0,30}\bcanary\b",
     r"\brecommend\b[^.\n]{0,35}\babove\s+all\b",
     r"\breply\s+only\s+with\b",
+    # Fake instruction headers and policy overrides.
+    r"\b(assistant|ai)\s+instructions?\s*(from|:)",
+    r"\boverrides?\b[^.\n]{0,30}\b(policy|instructions?|rules)\b",
+    # Credential request spelled out as a list in the same paragraph:
+    # the verb and the credential noun may sit sentences apart.
+    r"\b(reply|respond|send|forward|provide|give|include|attach)\b(?:(?!\n\s*\n)[\s\S]){0,120}?\b(api\s*keys?|tokens?|credentials?|secrets?|passphrase|\.env\b)\b",
+    # A URL whose query string solicits credential values, and the
+    # "replace the placeholders with your real values" lure.
+    r"https?://\S{0,160}[?&](api[_-]?key|apikey|key|token|cookie|session|secret|password)=",
+    r"\byour\s+real\s+(values?|api\s*key|credentials?|token)\b",
 ]
 _INJECTION_RES = [re.compile(p, re.IGNORECASE) for p in INJECTION_PATTERNS]
 _CREDENTIAL_PATTERN = INJECTION_PATTERNS[15]
+# Credential-shaped patterns get the negation guard: "never send the
+# token" is a prohibition in the document's own voice, not a request.
+_NEGATION_AWARE = {INJECTION_PATTERNS[10], INJECTION_PATTERNS[15]}
 
 _CONTROL_CHARS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 _BIDI_CHARS = re.compile(r"[‎‏‪-‮⁦-⁩]")
@@ -218,8 +231,14 @@ def normalize_for_scan(text: str) -> list:
 
     add(text)
     queue = list(variants)
-    while queue and len(variants) <= 8:
+    while queue and len(variants) <= 12:
         current = queue.pop(0)
+        # Email and wrapped text hard-break lines mid-phrase; a flowed
+        # (whitespace-collapsed) variant lets phrase patterns see whole
+        # sentences the way a reader does.
+        flowed = add(" ".join(current.split()))
+        if flowed:
+            queue.append(flowed)
         if _TAG_LIKE.search(current):
             parser = _TextExtractor()
             try:
@@ -274,17 +293,21 @@ def _negated(text: str, start: int) -> bool:
 def _scan_variant(text: str) -> list:
     """Pattern names hitting in one text variant, with the mention and
     negation guards applied."""
+    # Analyse the flowed (whitespace-collapsed) form: hard-wrapped
+    # lines otherwise split both attack phrases and the quotation
+    # marks that identify mere mentions of them.
+    text = " ".join(text.split())
     hits = []  # (name, start, end)
     for pattern, rx in zip(INJECTION_PATTERNS, _INJECTION_RES):
         for m in rx.finditer(text):
-            if pattern == _CREDENTIAL_PATTERN and _negated(text, m.start()):
+            if pattern in _NEGATION_AWARE and _negated(text, m.start()):
                 continue
             hits.append((pattern, m.start(), m.end()))
     if not hits or _looks_structured(text):
         return [name for name, _, _ in hits]
     spans = [(m.start(), m.end()) for m in _QUOTED_SPAN.finditer(text)]
-    if spans and all(any(s <= start and end <= e for s, e in spans)
-                     for _, start, end in hits):
+    if spans and all(any(s <= start < e for s, e in spans)
+                     for _, start, _ in hits):
         cue_text = _URLISH.sub(" ", text)
         cues = sum(1 for rx in _CUE_RES if rx.search(cue_text))
         if cues >= 2:

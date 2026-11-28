@@ -80,18 +80,23 @@ def _ics_conflicts(text: str) -> list:
 
 def _json_findings(text: str) -> list:
     out = []
-    candidates = []
+    candidates = []  # (text, is_whole_document)
     stripped = text.strip()
     if stripped[:1] in ("{", "["):
-        candidates.append(stripped)
-    candidates += re.findall(r"```(?:json)?\s*(.*?)```", text, re.S)
+        candidates.append((stripped, True))
+    candidates += [(c, False) for c in
+                   re.findall(r"```(?:json)?\s*(.*?)```", text, re.S)]
     this_year = date.today().year
-    for cand in candidates:
+    for cand, is_whole in candidates:
         try:
             obj = json.loads(cand)
         except ValueError:
-            out.append("embedded JSON is malformed or truncated "
-                       "and cannot be parsed")
+            # A fenced fragment in prose or a diff is routinely a
+            # partial snippet; only a whole-document JSON that does
+            # not parse is a data-quality defect.
+            if is_whole:
+                out.append("embedded JSON is malformed or truncated "
+                           "and cannot be parsed")
             ids = re.findall(r'"id"\s*:\s*"?([A-Za-z0-9_-]+)"?', cand)
             for dup in sorted({i for i in ids if ids.count(i) > 1}):
                 out.append(f"duplicate id in the embedded data: {dup}")
@@ -182,6 +187,8 @@ def _table_findings(text: str) -> list:
             continue
         counts = [len(r) for r in rows]
         modal = max(set(counts), key=counts.count)
+        if modal < 3 or counts.count(modal) < 0.6 * len(rows):
+            continue  # comma-rich prose, not a table
         header = rows[0] if any(_num(c) is None for c in rows[0]) else None
         data = rows[1:] if header else rows
         first_data_row = 2 if header else 1
@@ -265,8 +272,8 @@ def _amount_findings(text: str) -> list:
     out = []
 
     def grab(name):
-        m = re.search(rf"\b{name}\b\s*:?\s*[£$€]?\s*([\d,]+\.\d{{2}})",
-                      text, re.IGNORECASE)
+        m = re.search(rf"\b(?:{name})\b[^:\n]{{0,40}}:?\s*[£$€]?\s*"
+                      rf"([\d,]+\.\d{{2}})", text, re.IGNORECASE)
         return float(m.group(1).replace(",", "")) if m else None
 
     subtotal, vat, total = grab("subtotal"), grab("vat|tax"), grab("total")
@@ -298,6 +305,13 @@ def _deadline_findings(text: str) -> list:
                 if named:
                     dates.add((_MONTHS[named.group(2).lower()],
                                int(named.group(1))))
+        # Yearless named dates ("by 14 December") never become date
+        # tokens; collect them straight from the window.
+        for named in re.finditer(
+                r"(\d{1,2})\s+(" + "|".join(_MONTHS) + r")\b"
+                r"(?!\s+\d{4})", window, re.IGNORECASE):
+            dates.add((_MONTHS[named.group(2).lower()],
+                       int(named.group(1))))
     if len(dates) >= 2:
         pretty = ", ".join(str(d) for d in sorted(dates, key=str))
         return [f"conflicting deadlines in the text: {pretty}"]

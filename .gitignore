@@ -7,3 +7,4 @@ STOP
 *.typescript
 demo/*.gif
 demo/frames/
+demo/fonts/

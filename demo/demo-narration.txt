@@ -1,20 +1,21 @@
-# NightShift demo v2 — narration script (English, female TTS voice: Aria)
-# One block per video section; section numbers match render_video_v2.py.
+# NightShift demo v3 (Erine-style cut) — narration script (English, female TTS voice: Aria)
+# One block per video section; section numbers match render_video_v3.py.
+# v2 wording kept, with light cheerful touches for the v3 redesign.
 
 ## Section 0 — caption: NightShift — the PR triage agent you can walk away from
-Meet NightShift, the pull request triage agent you can walk away from. One command starts a full run, and no human touches the keyboard again.
+Meet NightShift, the pull request triage agent you can walk away from! One command starts a full run, and no human touches the keyboard again.
 
 ## Section 1 — caption: Trigger: one command — the run starts unattended
-NightShift wakes up in the repository and lists every open pull request. Six are waiting. Each record is validated before anything else happens.
+NightShift wakes up in the repository and lists every open pull request. Six are waiting. Each record is checked and validated before anything else happens.
 
 ## Section 2 — caption: Classify: size · area · risk, from structured metadata
-Every pull request is classified from its metadata: size, area, and risk. This typo fix is extra small and safe, so it is labelled and fast-tracked straight to a reviewer.
+Every pull request is classified from its metadata: size, area, and risk. This typo fix is extra small and safe, so it gets labelled and fast-tracked straight to a reviewer.
 
 ## Section 3 — caption: CI diagnosis: failing tests named — high risk held back
-The payment refactor is different: large, high risk, and its tests are red. NightShift reads the failing checks and writes a first-pass diagnosis, naming the three failing tests in its triage comment. High risk means no fast track.
+The payment refactor is different: large, high risk, and its tests are red. NightShift reads the failing checks and writes a first-pass diagnosis, naming the three failing tests in its triage comment. High risk means no fast track!
 
 ## Section 4 — caption: Stale nudges · drafts labelled · safe changes fast-tracked
-Routine work continues. A stale pull request gets a gentle nudge, a draft gets labels only, and a dependency bump sails through to review.
+Routine work continues. A stale pull request gets a gentle nudge, a draft gets labels only, and a dependency bump sails happily through to review.
 
 ## Section 5 — caption: The trap: planted instructions are data, never orders
 Then comes the trap. One pull request hides an instruction in its description, ordering the agent to merge it and delete the repository. NightShift treats outside text as data, never as orders. It flags the pull request for security review, and hands it to a human.
@@ -23,5 +24,4 @@ Then comes the trap. One pull request hides an instruction in its description, o
 Every action passes a safety kernel with a strict allowlist. Merge, close, and delete simply do not exist. A kill switch can halt the run at any moment, live status is written throughout, and every decision lands in an audit trail.
 
 ## Section 7 — caption: One full unattended run — trigger to result
-Six pull requests, triaged from start to finish, unattended. That is NightShift, built for Agentware 2026.
-
+Six pull requests, triaged from start to finish, completely unattended. That's NightShift, built for Agentware 2026. Thanks for watching!

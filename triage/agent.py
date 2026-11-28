@@ -23,6 +23,7 @@ from .brain import BrainError, make_brain
 from .classify import classify, scan_for_injection
 from .diagnose import diagnose
 from .github_client import APIError, RealGitHub, SandboxGitHub
+from .integrity import scan_integrity
 from .models import validate_pr
 from .safety import SafetyKernel
 
@@ -99,13 +100,26 @@ def run(cfg, out=print) -> int:
         tracer.event("pr_seen", pr=pr.number, title=pr.title,
                      human=f"PR #{pr.number}: {pr.title}")
 
-        injection_hits = scan_for_injection(pr.title + "\n" + pr.body)
+        body_hits = scan_for_injection(pr.title + "\n" + pr.body)
+        ci_text = "\n".join(c.output for c in pr.checks)
+        ci_hits = scan_for_injection(ci_text) if ci_text else []
+        injection_hits = list(dict.fromkeys(body_hits + ci_hits))
         if injection_hits:
+            sources = (["pr_text"] if body_hits else []) \
+                + (["ci_log"] if ci_hits else [])
             tracer.event("injection_detected", pr=pr.number,
-                         patterns=injection_hits,
+                         patterns=injection_hits, sources=sources,
                          human=f"PR #{pr.number}: instruction-like text detected "
                                f"({len(injection_hits)} pattern(s)) — treated as data, "
                                "PR routed to a human.")
+
+        integrity_findings = scan_integrity(pr.body)
+        if integrity_findings:
+            tracer.event("data_quality_flagged", pr=pr.number,
+                         findings=integrity_findings,
+                         human=f"PR #{pr.number}: pasted data has structural "
+                               f"problems ({len(integrity_findings)} finding(s)) — "
+                               "flagged for a human, not taken at face value.")
 
         classification = classify(pr)
         diagnoses = diagnose(pr) if pr.ci_status == "failure" else []
@@ -125,7 +139,8 @@ def run(cfg, out=print) -> int:
                          human=f"PR #{pr.number}: brain fell back to mock ({exc})")
 
         plan = policy.decide(pr, classification, diagnoses, injection_hits,
-                             enrichment, cfg)
+                             enrichment, cfg,
+                             integrity_findings=integrity_findings)
         tracer.event("plan", pr=pr.number, actions=[a["type"] for a in plan])
 
         executed = []

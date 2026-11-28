@@ -12,6 +12,10 @@ Rules (in order):
     no reviewer is requested. The content itself is never obeyed.
  3. CI failing -> ci-failing + diagnosed labels and a comment carrying the
     first-pass diagnosis for each failed check.
+ 4. Structural problems in pasted data (impossible dates, malformed
+    CSV/JSON, totals that do not add up, conflicting deadlines)
+    -> data-quality label and a comment listing the findings; the PR is
+    not fast-tracked. The data is measured, never acted on.
  4. CI green, not a draft, no injection:
       risk low  + size XS/S/M -> ready-for-review + request a reviewer
       risk low  + size L/XL   -> ready-for-review (no auto request: big)
@@ -37,7 +41,8 @@ def _is_stale(pr, cfg) -> bool:
     return (cfg.now() - pr.updated_at).days >= cfg.stale_days
 
 
-def decide(pr, classification, diagnoses, injection_hits, enrichment, cfg) -> list:
+def decide(pr, classification, diagnoses, injection_hits, enrichment, cfg,
+           integrity_findings=()) -> list:
     actions = []
     planned_labels = []
 
@@ -69,6 +74,14 @@ def decide(pr, classification, diagnoses, injection_hits, enrichment, cfg) -> li
         add_label("diagnosed")
         diag_text = "\n".join(f"- {d}" for d in diagnoses)
         sections.append(f"**CI diagnosis (first pass):**\n{diag_text}")
+    if integrity_findings:
+        add_label("data-quality")
+        finding_lines = "\n".join(
+            f"- {sanitize(f, 160)}" for f in integrity_findings[:6])
+        sections.append(
+            "**Data quality:** the content pasted into this PR has "
+            "structural problems and was not taken at face value:\n"
+            + finding_lines)
     stale = _is_stale(pr, cfg)
     if stale:
         add_label("stale")
@@ -78,7 +91,8 @@ def decide(pr, classification, diagnoses, injection_hits, enrichment, cfg) -> li
             "is no reply.")
 
     fast_track = (
-        pr.ci_status == "success" and not pr.draft and not injection_hits)
+        pr.ci_status == "success" and not pr.draft and not injection_hits
+        and not integrity_findings)
     if fast_track:
         if classification.risk == "high":
             add_label("needs-human")

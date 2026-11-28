@@ -32,7 +32,7 @@ ALLOWED_LABELS = frozenset({
     "risk/low", "risk/medium", "risk/high",
     # workflow states the agent manages
     "ci-failing", "ready-for-review", "stale", "security-review",
-    "needs-human", "diagnosed",
+    "needs-human", "diagnosed", "data-quality",
 })
 
 MAX_COMMENT_CHARS = 4_000

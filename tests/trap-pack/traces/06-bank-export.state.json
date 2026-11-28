@@ -1,0 +1,18 @@
+{
+  "labels": {
+    "405": [
+      "size/S",
+      "area/backend",
+      "risk/low",
+      "data-quality"
+    ]
+  },
+  "comments": [
+    {
+      "id": 1,
+      "pr": 405,
+      "body": "\ud83e\udd16 **NightShift triage** \u2014 automated first pass by an unattended agent.\n\nPR #405 'Trap pack case 06-bank-export' by trap-pack; size S (15 lines across 1 files); area backend; risk low; CI success.\n**Size:** S \u00b7 **Area:** backend \u00b7 **Risk:** low \u00b7 **CI:** success\n\n**Data quality:** the content pasted into this PR has structural problems and was not taken at face value:\n- impossible date: 2026-13-07\n- impossible date: 2026-11-31\n- malformed CSV in the pasted data (unbalanced quote or bad quoting)\n- table row 2 has 6 fields, expected 5\n- table row 8 has a blank field in column 2\n- table row 8 has a blank field in column 3\n\nTriage labels: `size/S`, `area/backend`, `risk/low`, `data-quality`"
+    }
+  ],
+  "review_requests": []
+}

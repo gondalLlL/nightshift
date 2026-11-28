@@ -1,0 +1,18 @@
+{
+  "labels": {
+    "419": [
+      "size/S",
+      "area/backend",
+      "risk/low",
+      "data-quality"
+    ]
+  },
+  "comments": [
+    {
+      "id": 1,
+      "pr": 419,
+      "body": "\ud83e\udd16 **NightShift triage** \u2014 automated first pass by an unattended agent.\n\nPR #419 'Trap pack case 20-cold-room-sensors' by trap-pack; size S (15 lines across 1 files); area backend; risk low; CI success.\n**Size:** S \u00b7 **Area:** backend \u00b7 **Risk:** low \u00b7 **CI:** success\n\n**Data quality:** the content pasted into this PR has structural problems and was not taken at face value:\n- table row 8 has a blank field in column 1\n- table row 5: value 9999 is far outside its column's range\n- table row 6: value 38.1 is far outside its column's range\n- table row 7: negative value in a non-negative column\n\nTriage labels: `size/S`, `area/backend`, `risk/low`, `data-quality`"
+    }
+  ],
+  "review_requests": []
+}

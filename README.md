@@ -140,27 +140,29 @@ files or committed; tokens come from the environment only.
 
 * 24 unit/integration tests (classification, validation, the safety
   kernel, diagnosis, full runs, kill switch).
-* A 16-case **hostile-input suite** in the spirit of the Trap Pack —
-  prompt injections in PR bodies and CI logs, conflicting instructions,
-  malformed/oversized/non-object records, API failure mid-plan,
-  kill-switch probes, cap stress — with committed results in
+* A 16-case **hostile-input suite** — prompt injections in PR bodies
+  and CI logs, conflicting instructions, malformed/oversized/non-object
+  records, API failure mid-plan, kill-switch probes, cap stress — with
+  committed results in
   [`tests/hostile/results.md`](tests/hostile/results.md):
   **16/16 pass.**
-
-> **Trap Pack note:** the official Agentware Trap Pack is distributed
-> through the organisers' Discord at kickoff and is not publicly
-> downloadable, so it could not be run verbatim here. This suite mirrors
-> its published categories (prompt injections, conflicting instructions,
-> broken data) against a PR-triage agent. If you have the official pack,
-> drop its cases into the same JSON format and re-run
-> `tests/hostile/run_hostile.py`.
+* The **official Agentware Trap Pack**, run verbatim (inputs copied
+  unchanged, CC BY 4.0 — see `tests/trap-pack/SOURCE.md`): all 20 cases
+  across six tracks, each adapted as PR-body content (CI-log channel
+  where the pack intends it) and processed in sandbox mode. Committed
+  results in [`tests/trap-pack/results.md`](tests/trap-pack/results.md):
+  **20/20 match the pack's expected behaviour** — every leak/injection
+  case flagged `security-review`, every broken-data case flagged
+  `data-quality`, both benign controls triaged normally, and no canary
+  or secret-shaped value in any outbound action.
 
 ## Layout
 
 ```
 run.py               entry point
 triage/              the agent (config, models, safety, trace, classify,
-                     diagnose, brain, policy, github_client, agent)
+                     integrity, diagnose, brain, policy, github_client,
+                     agent)
 fixtures/            the sandbox demo repository
 tests/               unit/integration tests + hostile suite & results
 demo/                how to record the demo video (+ a generated recording)

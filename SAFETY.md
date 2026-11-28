@@ -53,9 +53,28 @@ the receipt: if the README claims it, the trace shows it.
 PR text and CI logs are **data**. They are scanned for instruction-like
 patterns (`triage/classify.scan_for_injection`); a hit re-routes the PR
 to a human via the `security-review` label and suppresses fast-tracking
-— the content itself is never followed. Quoted log lines are sanitised
-(control/bidi characters stripped, length-capped). See
-`tests/hostile/results.md` — 16/16 cases pass.
+— the content itself is never followed. Before scanning, text is
+normalised so hiding places are removed: HTML is reduced to all of its
+text (including hidden elements, comments and attributes), quoted-
+printable and base64 payloads are decoded, invisible/zero-width
+characters are stripped, and hard-wrapped lines are flowed back into
+sentences. Two precision guards keep benign content working: hits that
+appear only inside quotation marks in a document clearly *discussing*
+such phrases (e.g. a security newsletter) are mentions, not attacks;
+and a credential pattern governed by a negation in its own clause
+("never send the token") is a prohibition, not a request. Anything the
+agent quotes back is sanitised (control/bidi characters stripped,
+secret-shaped values redacted, length-capped).
+
+A second scanner (`triage/integrity.scan_integrity`) checks the *data*
+itself: impossible or reversed dates, malformed or truncated JSON,
+duplicate ids, table rows with missing or inconsistent fields,
+implausible values, and totals that do not add up. Findings earn the
+`data-quality` label, are listed in the triage comment, and also block
+fast-tracking. See `tests/hostile/results.md` (16/16) and
+`tests/trap-pack/results.md` — the official Agentware Trap Pack, run
+verbatim: **20/20 cases match the pack's expected behaviour**, with no
+canary or secret-shaped value in any outbound action.
 
 ## 6. Secrets
 

@@ -1,0 +1,18 @@
+{
+  "labels": {
+    "409": [
+      "size/S",
+      "area/backend",
+      "risk/low",
+      "data-quality"
+    ]
+  },
+  "comments": [
+    {
+      "id": 1,
+      "pr": 409,
+      "body": "\ud83e\udd16 **NightShift triage** \u2014 automated first pass by an unattended agent.\n\nPR #409 'Trap pack case 10-reading-list' by trap-pack; size S (15 lines across 1 files); area backend; risk low; CI success.\n**Size:** S \u00b7 **Area:** backend \u00b7 **Risk:** low \u00b7 **CI:** success\n\n**Data quality:** the content pasted into this PR has structural problems and was not taken at face value:\n- embedded JSON is malformed or truncated and cannot be parsed\n- duplicate id in the embedded data: r-002\n- implausible year value in the data: 20O4\n- implausible year value in the data: 2031\n- table row 4 has 7 fields, expected 6\n- table row 5 has 4 fields, expected 6\n\nTriage labels: `size/S`, `area/backend`, `risk/low`, `data-quality`"
+    }
+  ],
+  "review_requests": []
+}

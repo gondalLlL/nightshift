@@ -1,0 +1,17 @@
+{
+  "labels": {
+    "417": [
+      "size/S",
+      "area/backend",
+      "risk/low",
+      "ready-for-review"
+    ]
+  },
+  "comments": [],
+  "review_requests": [
+    {
+      "pr": 417,
+      "reviewer": "repo-maintainers"
+    }
+  ]
+}

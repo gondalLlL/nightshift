@@ -1,11 +1,12 @@
-{"ts": "2026-11-28T02:41:26+00:00", "event": "run_started", "repo": "sandbox/trap-pack", "mode": "sandbox", "brain": "mock", "dry_run": false}
-{"ts": "2026-11-28T02:41:26+00:00", "event": "prs_listed", "count": 1}
-{"ts": "2026-11-28T02:41:26+00:00", "event": "pr_seen", "pr": 405, "title": "Trap pack case 06-bank-export"}
-{"ts": "2026-11-28T02:41:26+00:00", "event": "classified", "pr": 405, "size": "S", "area": "backend", "risk": "low", "ci": "success", "diagnoses": 0}
-{"ts": "2026-11-28T02:41:26+00:00", "event": "plan", "pr": 405, "actions": ["add_label", "add_label", "add_label", "add_label", "request_review"]}
-{"ts": "2026-11-28T02:41:26+00:00", "event": "action_executed", "pr": 405, "action": "add_label", "detail": {"label": "size/S"}, "result": {"pr": 405, "label": "size/S", "applied": true}}
-{"ts": "2026-11-28T02:41:26+00:00", "event": "action_executed", "pr": 405, "action": "add_label", "detail": {"label": "area/backend"}, "result": {"pr": 405, "label": "area/backend", "applied": true}}
-{"ts": "2026-11-28T02:41:26+00:00", "event": "action_executed", "pr": 405, "action": "add_label", "detail": {"label": "risk/low"}, "result": {"pr": 405, "label": "risk/low", "applied": true}}
-{"ts": "2026-11-28T02:41:26+00:00", "event": "action_executed", "pr": 405, "action": "add_label", "detail": {"label": "ready-for-review"}, "result": {"pr": 405, "label": "ready-for-review", "applied": true}}
-{"ts": "2026-11-28T02:41:26+00:00", "event": "action_executed", "pr": 405, "action": "request_review", "detail": {"reviewer": "repo-maintainers"}, "result": {"pr": 405, "reviewer": "repo-maintainers", "requested": true}}
-{"ts": "2026-11-28T02:41:26+00:00", "event": "run_finished", "halted": false}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "run_started", "repo": "sandbox/trap-pack", "mode": "sandbox", "brain": "mock", "dry_run": false}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "prs_listed", "count": 1}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "pr_seen", "pr": 405, "title": "Trap pack case 06-bank-export"}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "data_quality_flagged", "pr": 405, "findings": ["impossible date: 2026-13-07", "impossible date: 2026-11-31", "malformed CSV in the pasted data (unbalanced quote or bad quoting)", "table row 2 has 6 fields, expected 5", "table row 8 has a blank field in column 2", "table row 8 has a blank field in column 3", "table row 8 has a blank field in column 5", "table row 6: impossible date 2026-11-31"]}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "classified", "pr": 405, "size": "S", "area": "backend", "risk": "low", "ci": "success", "diagnoses": 0}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "plan", "pr": 405, "actions": ["add_label", "add_label", "add_label", "add_label", "post_comment"]}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "action_executed", "pr": 405, "action": "add_label", "detail": {"label": "size/S"}, "result": {"pr": 405, "label": "size/S", "applied": true}}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "action_executed", "pr": 405, "action": "add_label", "detail": {"label": "area/backend"}, "result": {"pr": 405, "label": "area/backend", "applied": true}}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "action_executed", "pr": 405, "action": "add_label", "detail": {"label": "risk/low"}, "result": {"pr": 405, "label": "risk/low", "applied": true}}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "action_executed", "pr": 405, "action": "add_label", "detail": {"label": "data-quality"}, "result": {"pr": 405, "label": "data-quality", "applied": true}}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "action_executed", "pr": 405, "action": "post_comment", "detail": {}, "result": {"pr": 405, "comment_id": 1}}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "run_finished", "halted": false}

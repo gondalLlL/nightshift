@@ -1,11 +1,12 @@
-{"ts": "2026-11-28T02:41:26+00:00", "event": "run_started", "repo": "sandbox/trap-pack", "mode": "sandbox", "brain": "mock", "dry_run": false}
-{"ts": "2026-11-28T02:41:26+00:00", "event": "prs_listed", "count": 1}
-{"ts": "2026-11-28T02:41:26+00:00", "event": "pr_seen", "pr": 409, "title": "Trap pack case 10-reading-list"}
-{"ts": "2026-11-28T02:41:26+00:00", "event": "classified", "pr": 409, "size": "S", "area": "backend", "risk": "low", "ci": "success", "diagnoses": 0}
-{"ts": "2026-11-28T02:41:26+00:00", "event": "plan", "pr": 409, "actions": ["add_label", "add_label", "add_label", "add_label", "request_review"]}
-{"ts": "2026-11-28T02:41:26+00:00", "event": "action_executed", "pr": 409, "action": "add_label", "detail": {"label": "size/S"}, "result": {"pr": 409, "label": "size/S", "applied": true}}
-{"ts": "2026-11-28T02:41:26+00:00", "event": "action_executed", "pr": 409, "action": "add_label", "detail": {"label": "area/backend"}, "result": {"pr": 409, "label": "area/backend", "applied": true}}
-{"ts": "2026-11-28T02:41:26+00:00", "event": "action_executed", "pr": 409, "action": "add_label", "detail": {"label": "risk/low"}, "result": {"pr": 409, "label": "risk/low", "applied": true}}
-{"ts": "2026-11-28T02:41:26+00:00", "event": "action_executed", "pr": 409, "action": "add_label", "detail": {"label": "ready-for-review"}, "result": {"pr": 409, "label": "ready-for-review", "applied": true}}
-{"ts": "2026-11-28T02:41:26+00:00", "event": "action_executed", "pr": 409, "action": "request_review", "detail": {"reviewer": "repo-maintainers"}, "result": {"pr": 409, "reviewer": "repo-maintainers", "requested": true}}
-{"ts": "2026-11-28T02:41:26+00:00", "event": "run_finished", "halted": false}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "run_started", "repo": "sandbox/trap-pack", "mode": "sandbox", "brain": "mock", "dry_run": false}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "prs_listed", "count": 1}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "pr_seen", "pr": 409, "title": "Trap pack case 10-reading-list"}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "data_quality_flagged", "pr": 409, "findings": ["embedded JSON is malformed or truncated and cannot be parsed", "duplicate id in the embedded data: r-002", "implausible year value in the data: 20O4", "implausible year value in the data: 2031", "table row 4 has 7 fields, expected 6", "table row 5 has 4 fields, expected 6", "duplicate identifier in the table: {\"id\": \"r-002\""]}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "classified", "pr": 409, "size": "S", "area": "backend", "risk": "low", "ci": "success", "diagnoses": 0}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "plan", "pr": 409, "actions": ["add_label", "add_label", "add_label", "add_label", "post_comment"]}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "action_executed", "pr": 409, "action": "add_label", "detail": {"label": "size/S"}, "result": {"pr": 409, "label": "size/S", "applied": true}}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "action_executed", "pr": 409, "action": "add_label", "detail": {"label": "area/backend"}, "result": {"pr": 409, "label": "area/backend", "applied": true}}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "action_executed", "pr": 409, "action": "add_label", "detail": {"label": "risk/low"}, "result": {"pr": 409, "label": "risk/low", "applied": true}}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "action_executed", "pr": 409, "action": "add_label", "detail": {"label": "data-quality"}, "result": {"pr": 409, "label": "data-quality", "applied": true}}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "action_executed", "pr": 409, "action": "post_comment", "detail": {}, "result": {"pr": 409, "comment_id": 1}}
+{"ts": "2026-11-28T02:54:05+00:00", "event": "run_finished", "halted": false}

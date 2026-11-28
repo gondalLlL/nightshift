@@ -153,11 +153,20 @@ def run(cfg, out=print) -> int:
                 executed.append(action["type"] + "(dry)")
                 continue
             try:
-                result = getattr(client, action["type"])(
-                    **{k: v for k, v in action.items() if k != "type"})
+                if action["type"] == "add_label":
+                    result = client.add_label(action["pr"], action["label"])
+                elif action["type"] == "post_comment":
+                    result = client.post_comment(action["pr"], action["body"])
+                else:  # request_review
+                    result = client.request_review(action["pr"], action["reviewer"])
                 kernel.record_execution()
                 tracer.bump("actions_executed")
-                executed.append(action["type"])
+                if action["type"] == "add_label":
+                    executed.append(f"label:{action['label']}")
+                elif action["type"] == "post_comment":
+                    executed.append("comment")
+                else:
+                    executed.append(f"review:{action['reviewer']}")
                 tracer.event("action_executed", pr=pr.number, action=action["type"],
                              detail={k: action[k] for k in action if k in
                                      ("label", "reviewer")},

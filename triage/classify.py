@@ -67,9 +67,9 @@ RISKY_PATH_RES = [re.compile(p, re.IGNORECASE) for p in [
 ]]
 
 AREA_RULES = [
-    ("docs", re.compile(r"(\.(md|rst|txt)$|(^|/)docs/)", re.IGNORECASE)),
     ("ci", re.compile(r"(\.github/|\.gitlab-ci|Jenkinsfile|(^|/)ci/)", re.IGNORECASE)),
     ("deps", re.compile(r"(package(-lock)?\.json|requirements.*\.txt|go\.mod|go\.sum|Cargo\.(toml|lock)|Gemfile(\.lock)?|composer\.(json|lock)|poetry\.lock|yarn\.lock|pnpm-lock\.yaml)$", re.IGNORECASE)),
+    ("docs", re.compile(r"(\.(md|rst)$|(^|/)docs/)", re.IGNORECASE)),
     ("tests", re.compile(r"(test|spec|__tests__)", re.IGNORECASE)),
     ("infra", re.compile(r"(Dockerfile|\.tf$|terraform|k8s|kubernetes|helm|(^|/)deploy)", re.IGNORECASE)),
     ("frontend", re.compile(r"\.(tsx|jsx|vue|svelte|css|scss|less)$|(^|/)(frontend|ui|web)/", re.IGNORECASE)),

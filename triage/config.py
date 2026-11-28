@@ -42,7 +42,7 @@ class Config:
     # Safety kernel
     kill_switch_env: bool = False
     stop_file: str = "./STOP"
-    max_actions_per_run: int = 25
+    max_actions_per_run: int = 40
     max_prs_per_run: int = 50
     # LLM mode
     llm_api_base: str = ""
@@ -83,7 +83,7 @@ def load_config() -> Config:
     cfg.dry_run = _bool("DRY_RUN", False)
     cfg.kill_switch_env = _bool("AGENT_KILL_SWITCH", False)
     cfg.stop_file = os.environ.get("AGENT_STOP_FILE", cfg.stop_file)
-    cfg.max_actions_per_run = max(0, _int("MAX_ACTIONS_PER_RUN", 25))
+    cfg.max_actions_per_run = max(0, _int("MAX_ACTIONS_PER_RUN", 40))
     cfg.max_prs_per_run = max(1, _int("MAX_PRS_PER_RUN", 50))
     cfg.llm_api_base = os.environ.get("LLM_API_BASE", "")
     cfg.llm_api_key = os.environ.get("LLM_API_KEY", "")

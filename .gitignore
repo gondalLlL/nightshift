@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+runs/*
+!runs/.gitkeep
+STOP
+*.typescript
+demo/*.mp4
+demo/*.gif
+demo/frames/
